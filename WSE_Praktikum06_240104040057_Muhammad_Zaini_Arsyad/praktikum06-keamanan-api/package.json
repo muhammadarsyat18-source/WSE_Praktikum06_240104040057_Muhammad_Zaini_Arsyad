@@ -1,0 +1,21 @@
+{
+  "name": "praktikum06-keamanan-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "author": "Muhammad Zaini Arsyad",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.cjs",
+    "docs": "node scripts/generate-openapi.cjs",
+    "testapi": "node --env-file=.env client.cjs",
+    "setup": "node scripts/setup-local.cjs",
+    "test": "node scripts/test-security.cjs"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "swagger-ui-express": "5.0.1"
+  }
+}

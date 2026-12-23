@@ -1,0 +1,40 @@
+> npm.cmd test -- --save
+> praktikum06-keamanan-api@1.0.0 test
+> node scripts/test-security.cjs --save
+
+PASS U13 GET /health | 200
+PASS U14 GET /openapi.json | 200
+PASS U15 GET /docs/ | 200
+PASS U01 GET tanpa token | 401 TOKEN_REQUIRED
+PASS U02 API key keliru | 401 INVALID_API_KEY
+PASS U03 Kata sandi keliru | 401 INVALID_CREDENTIALS
+PASS A01 Login pembaca | 200
+PASS A02 Reader membaca daftar | 200
+PASS A03 Pencarian KOTLIN | 200
+PASS U05 Reader POST | 403 FORBIDDEN
+PASS A04 Reader PUT | 403 FORBIDDEN
+PASS A05 Reader DELETE | 403 FORBIDDEN
+PASS A06 Detail setelah ditolak | 200
+PASS A07 Login admin | 200
+PASS A08 Admin POST | 201
+PASS A09 Admin GET detail | 200
+PASS A10 Admin PUT | 200
+PASS A11 Reader GET hasil PUT | 200
+PASS A12 Admin DELETE | 204
+PASS A13 GET setelah DELETE | 404 BOOK_NOT_FOUND
+PASS U06 tersedia berupa teks | 400 INVALID_BOOK
+PASS U07 GET ID abc | 400 INVALID_ID
+PASS U08 GET ID 999 | 404 BOOK_NOT_FOUND
+PASS U09 Token acak | 401 INVALID_TOKEN
+PASS U11 POST text/plain | 415 UNSUPPORTED_MEDIA_TYPE
+PASS U12 Body melebihi 10 KB | 413 PAYLOAD_TOO_LARGE
+PASS A14 Field id tambahan | 400 INVALID_BOOK
+PASS A15 JSON rusak | 400 INVALID_JSON
+PASS A16 Query ganda | 400 INVALID_QUERY
+PASS A17 Logout admin | 204
+PASS U10 Token setelah logout | 401 INVALID_TOKEN
+PASS A18 Sesi setelah restart | 401 INVALID_TOKEN
+PASS A19 Buku setelah restart | 404 BOOK_NOT_FOUND
+PASS A20 TTL simulasi 900 detik | 401 INVALID_TOKEN
+PASS U04 Batas login ke-6 | 429 TOO_MANY_ATTEMPTS
+HASIL: 35/35 PASS | 0 FAIL

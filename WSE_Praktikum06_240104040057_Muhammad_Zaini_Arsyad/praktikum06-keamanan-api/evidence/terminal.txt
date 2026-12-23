@@ -1,0 +1,45 @@
+> ver
+Microsoft Windows [Version 10.0.26300.10253]
+> node --version
+v24.21.0
+> npm.cmd --version
+11.16.0
+> openssl version
+OpenSSL 3.2.0 23 Nov 2023 (Library: OpenSSL 3.2.0 23 Nov 2023)
+> code.cmd --version
+1.150.0
+c1c08d4bc39acf595a956a93846b9cd257d466af
+x64
+> npm.cmd ls express swagger-ui-express --depth=0
+praktikum06-keamanan-api@1.0.0 D:\wse\WSE_Praktikum06_240104040057_Muhammad_Zaini_Arsyad\praktikum06-keamanan-api
+├── express@5.3.0
+└── swagger-ui-express@5.0.1
+
+> node --env-file=.env server.cjs
+HTTPS lokal: https://localhost:3443
+
+> openssl x509 -in certs/localhost.crt -noout -dates -ext subjectAltName
+notBefore=Dec 23 05:09:03 2026 GMT
+notAfter=Dec 30 05:09:03 2026 GMT
+X509v3 Subject Alternative Name: 
+    DNS:localhost, IP Address:127.0.0.1
+> node scripts/health.cjs
+GET /health 200 {"status":"ok"}
+
+> npm.cmd run testapi
+> praktikum06-keamanan-api@1.0.0 testapi
+> node --env-file=.env client.cjs
+
+PASS Tanpa token: 401 (harapan 401)
+PASS API key salah: 401 (harapan 401)
+PASS Login pembaca: 200 (harapan 200)
+PASS Pembaca membaca: 200 (harapan 200)
+PASS Pembaca ditolak membuat: 403 (harapan 403)
+PASS Login admin: 200 (harapan 200)
+PASS Admin membuat buku: 201 (harapan 201)
+PASS Header Location: /api/buku/3 (harapan /api/buku/3)
+PASS Admin menghapus: 204 (harapan 204)
+PASS Validasi tipe: 400 (harapan 400)
+PASS Logout admin: 204 (harapan 204)
+PASS Token dicabut: 401 (harapan 401)
+HASIL: 12/12 lulus

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "U13",
+    "name": "GET /health",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "TLS terverifikasi dan status ok.",
+    "result": "PASS"
+  },
+  {
+    "id": "U14",
+    "name": "GET /openapi.json",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Dua skema akses tersedia.",
+    "result": "PASS"
+  },
+  {
+    "id": "U15",
+    "name": "GET /docs/",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "HTML memuat Swagger UI.",
+    "result": "PASS"
+  },
+  {
+    "id": "U01",
+    "name": "GET tanpa token",
+    "expected": "401 TOKEN_REQUIRED",
+    "actual": "401 TOKEN_REQUIRED",
+    "analysis": "Katalog memerlukan sesi.",
+    "result": "PASS"
+  },
+  {
+    "id": "U02",
+    "name": "API key keliru",
+    "expected": "401 INVALID_API_KEY",
+    "actual": "401 INVALID_API_KEY",
+    "analysis": "Kunci aplikasi ditolak.",
+    "result": "PASS"
+  },
+  {
+    "id": "U03",
+    "name": "Kata sandi keliru",
+    "expected": "401 INVALID_CREDENTIALS",
+    "actual": "401 INVALID_CREDENTIALS",
+    "analysis": "Login gagal tanpa membocorkan akun.",
+    "result": "PASS"
+  },
+  {
+    "id": "A01",
+    "name": "Login pembaca",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Role reader, umur 900 detik.",
+    "result": "PASS"
+  },
+  {
+    "id": "A02",
+    "name": "Reader membaca daftar",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Dua buku awal tersedia.",
+    "result": "PASS"
+  },
+  {
+    "id": "A03",
+    "name": "Pencarian KOTLIN",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Satu judul cocok tanpa membedakan kapital.",
+    "result": "PASS"
+  },
+  {
+    "id": "U05",
+    "name": "Reader POST",
+    "expected": "403 FORBIDDEN",
+    "actual": "403 FORBIDDEN",
+    "analysis": "Role reader hanya boleh membaca.",
+    "result": "PASS"
+  },
+  {
+    "id": "A04",
+    "name": "Reader PUT",
+    "expected": "403 FORBIDDEN",
+    "actual": "403 FORBIDDEN",
+    "analysis": "Perubahan dibatasi untuk admin.",
+    "result": "PASS"
+  },
+  {
+    "id": "A05",
+    "name": "Reader DELETE",
+    "expected": "403 FORBIDDEN",
+    "actual": "403 FORBIDDEN",
+    "analysis": "Penghapusan ditolak.",
+    "result": "PASS"
+  },
+  {
+    "id": "A06",
+    "name": "Detail setelah ditolak",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Isi buku pertama tetap sama.",
+    "result": "PASS"
+  },
+  {
+    "id": "A07",
+    "name": "Login admin",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Role admin, umur 900 detik.",
+    "result": "PASS"
+  },
+  {
+    "id": "A08",
+    "name": "Admin POST",
+    "expected": "201",
+    "actual": "201",
+    "analysis": "Location sesuai ID hasil pembuatan.",
+    "result": "PASS"
+  },
+  {
+    "id": "A09",
+    "name": "Admin GET detail",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "ID hasil POST dapat dibaca.",
+    "result": "PASS"
+  },
+  {
+    "id": "A10",
+    "name": "Admin PUT",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Judul dan status diganti.",
+    "result": "PASS"
+  },
+  {
+    "id": "A11",
+    "name": "Reader GET hasil PUT",
+    "expected": "200",
+    "actual": "200",
+    "analysis": "Perubahan terbaca lintas sesi.",
+    "result": "PASS"
+  },
+  {
+    "id": "A12",
+    "name": "Admin DELETE",
+    "expected": "204",
+    "actual": "204",
+    "analysis": "Berhasil tanpa body.",
+    "result": "PASS"
+  },
+  {
+    "id": "A13",
+    "name": "GET setelah DELETE",
+    "expected": "404 BOOK_NOT_FOUND",
+    "actual": "404 BOOK_NOT_FOUND",
+    "analysis": "Buku telah dihapus.",
+    "result": "PASS"
+  },
+  {
+    "id": "U06",
+    "name": "tersedia berupa teks",
+    "expected": "400 INVALID_BOOK",
+    "actual": "400 INVALID_BOOK",
+    "analysis": "Nilai wajib berupa boolean.",
+    "result": "PASS"
+  },
+  {
+    "id": "U07",
+    "name": "GET ID abc",
+    "expected": "400 INVALID_ID",
+    "actual": "400 INVALID_ID",
+    "analysis": "ID harus bilangan bulat positif.",
+    "result": "PASS"
+  },
+  {
+    "id": "U08",
+    "name": "GET ID 999",
+    "expected": "404 BOOK_NOT_FOUND",
+    "actual": "404 BOOK_NOT_FOUND",
+    "analysis": "Format benar, buku tidak ada.",
+    "result": "PASS"
+  },
+  {
+    "id": "U09",
+    "name": "Token acak",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "analysis": "Tidak ada sesi yang cocok.",
+    "result": "PASS"
+  },
+  {
+    "id": "U11",
+    "name": "POST text/plain",
+    "expected": "415 UNSUPPORTED_MEDIA_TYPE",
+    "actual": "415 UNSUPPORTED_MEDIA_TYPE",
+    "analysis": "Server meminta application/json.",
+    "result": "PASS"
+  },
+  {
+    "id": "U12",
+    "name": "Body melebihi 10 KB",
+    "expected": "413 PAYLOAD_TOO_LARGE",
+    "actual": "413 PAYLOAD_TOO_LARGE",
+    "analysis": "Parser membatasi ukuran.",
+    "result": "PASS"
+  },
+  {
+    "id": "A14",
+    "name": "Field id tambahan",
+    "expected": "400 INVALID_BOOK",
+    "actual": "400 INVALID_BOOK",
+    "analysis": "Klien tidak boleh menetapkan ID.",
+    "result": "PASS"
+  },
+  {
+    "id": "A15",
+    "name": "JSON rusak",
+    "expected": "400 INVALID_JSON",
+    "actual": "400 INVALID_JSON",
+    "analysis": "Parser menolak sintaks.",
+    "result": "PASS"
+  },
+  {
+    "id": "A16",
+    "name": "Query ganda",
+    "expected": "400 INVALID_QUERY",
+    "actual": "400 INVALID_QUERY",
+    "analysis": "q harus satu teks.",
+    "result": "PASS"
+  },
+  {
+    "id": "A17",
+    "name": "Logout admin",
+    "expected": "204",
+    "actual": "204",
+    "analysis": "Sesi dihapus tanpa body.",
+    "result": "PASS"
+  },
+  {
+    "id": "U10",
+    "name": "Token setelah logout",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "analysis": "Token lama tidak berlaku.",
+    "result": "PASS"
+  },
+  {
+    "id": "A18",
+    "name": "Sesi setelah restart",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "analysis": "Map sesi kembali kosong.",
+    "result": "PASS"
+  },
+  {
+    "id": "A19",
+    "name": "Buku setelah restart",
+    "expected": "404 BOOK_NOT_FOUND",
+    "actual": "404 BOOK_NOT_FOUND",
+    "analysis": "Daftar kembali ke dua buku awal.",
+    "result": "PASS"
+  },
+  {
+    "id": "A20",
+    "name": "TTL simulasi 900 detik",
+    "expected": "401 INVALID_TOKEN",
+    "actual": "401 INVALID_TOKEN",
+    "analysis": "Aktif pada 899999 ms, ditolak pada 900000 ms.",
+    "result": "PASS"
+  },
+  {
+    "id": "U04",
+    "name": "Batas login ke-6",
+    "expected": "429 TOO_MANY_ATTEMPTS",
+    "actual": "429 TOO_MANY_ATTEMPTS",
+    "analysis": "Lima respons 401 lalu satu 429 dalam 60 detik.",
+    "result": "PASS"
+  }
+]

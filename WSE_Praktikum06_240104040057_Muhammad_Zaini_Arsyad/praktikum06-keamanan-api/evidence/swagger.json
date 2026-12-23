@@ -1,0 +1,91 @@
+[
+  {
+    "role": "publik",
+    "method": "GET",
+    "route": "/api/buku",
+    "status": 401,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "TOKEN_REQUIRED",
+        "message": "Bearer token wajib dikirim."
+      }
+    }
+  },
+  {
+    "role": "reader",
+    "method": "GET",
+    "route": "/api/buku/1",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "id": 1,
+        "judul": "Dasar Pemrograman Kotlin",
+        "tersedia": true
+      }
+    }
+  },
+  {
+    "role": "reader",
+    "method": "POST",
+    "route": "/api/buku",
+    "status": 403,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "FORBIDDEN",
+        "message": "Peran pengguna tidak diizinkan."
+      }
+    }
+  },
+  {
+    "role": "admin",
+    "method": "POST",
+    "route": "/api/buku",
+    "status": 201,
+    "response": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "judul": "Keamanan API Dasar",
+        "tersedia": true
+      }
+    },
+    "location": "/api/buku/3"
+  },
+  {
+    "role": "admin",
+    "method": "PUT",
+    "route": "/api/buku/3",
+    "status": 200,
+    "response": {
+      "success": true,
+      "data": {
+        "id": 3,
+        "judul": "Protokol HTTPS",
+        "tersedia": false
+      }
+    }
+  },
+  {
+    "role": "admin",
+    "method": "DELETE",
+    "route": "/api/buku/3",
+    "status": 204,
+    "response": null
+  },
+  {
+    "role": "admin",
+    "method": "GET",
+    "route": "/api/buku/3",
+    "status": 404,
+    "response": {
+      "success": false,
+      "error": {
+        "code": "BOOK_NOT_FOUND",
+        "message": "Buku tidak ditemukan."
+      }
+    }
+  }
+]
